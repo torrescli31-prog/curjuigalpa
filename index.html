@@ -4,8 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UNMRMA CUR Chontales — Panel Administrativo de Horarios Sin Choques</title>
-    <!-- Tailwind CSS CDN -->
+    <!-- Tailwind CSS CDN (DEBE cargarse ANTES de tailwind.config) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        },
+                        colors: {
+                            /* Paleta Oficial UNMRMA (Pantone 299C y Pantone 7738C) */
+                            unmrmaCyan: '#009DD5',
+                            unmrmaCyanDark: '#007AA6',
+                            unmrmaGreen: '#5AB24B',
+                            unmrmaGreenDark: '#438E36',
+                            royalBlue: '#009DD5',
+                            royalBlueDark: '#007AA6',
+                            jobiePurple: '#009DD5',
+                            brandBlue: '#009DD5',
+                            brandGreen: '#5AB24B',
+                            canvasLight: '#F3F8FA',
+                            canvasDark: '#0b1120',
+                            cardDark: '#111827',
+                        }
+                    }
+                }
+            };
+        }
+    </script>
     <!-- SheetJS con soporte de estilos para exportar Excel (.xlsx) real -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <!-- SDK Oficial de Supabase -->
@@ -14,34 +43,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    colors: {
-                        /* Paleta Oficial UNMRMA (Pantone 299C y Pantone 7738C) */
-                        unmrmaCyan: '#009DD5',
-                        unmrmaCyanDark: '#007AA6',
-                        unmrmaGreen: '#5AB24B',
-                        unmrmaGreenDark: '#438E36',
-                        royalBlue: '#009DD5',
-                        royalBlueDark: '#007AA6',
-                        jobiePurple: '#009DD5',
-                        brandBlue: '#009DD5',
-                        brandGreen: '#5AB24B',
-                        canvasLight: '#F3F8FA',
-                        canvasDark: '#0b1120',
-                        cardDark: '#111827',
-                    }
-                }
-            }
-        };
-    </script>
 
     <style>
         html, body {
@@ -305,7 +306,7 @@
                             <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                             </span>
-                            <input type="text" id="loginUsername" required autocomplete="username" placeholder="Ingresa tu usuario"
+                            <input type="text" id="loginUsername" required autocomplete="username" placeholder="Ingresa tu usuario (ej. admin)"
                                 class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-[#009DD5] focus:border-[#009DD5] outline-none transition">
                         </div>
                     </div>
@@ -366,28 +367,28 @@
                         <div class="text-[11px] text-cyan-100/90 font-medium leading-tight mt-0.5">Control de Horarios</div>
                     </div>
                 </div>
-                <button onclick="closeMobileSidebar()" class="md:hidden p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10">
+                <button type="button" onclick="closeMobileSidebar()" class="md:hidden p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
 
             <!-- Navegación Principal con Pestaña Activa Curva hacia el Contenido -->
             <nav class="flex-1 pl-4 pr-0 py-3 space-y-1.5 text-[13.5px] font-semibold" aria-label="Menú Principal">
-                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
+                <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
                     <span class="flex items-center gap-3.5">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                         <span>Dashboard</span>
                     </span>
                 </button>
 
-                <button onclick="switchTab('schedule')" id="nav-schedule" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
+                <button type="button" onclick="switchTab('schedule')" id="nav-schedule" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
                     <span class="flex items-center gap-3.5">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="9" y1="22" x2="9" y2="10"></line></svg>
                         <span>Horarios de Clases</span>
                     </span>
                 </button>
 
-                <button onclick="switchTab('teachers')" id="nav-teachers" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
+                <button type="button" onclick="switchTab('teachers')" id="nav-teachers" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
                     <span class="flex items-center gap-3.5">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
                         <span>Docentes</span>
@@ -395,28 +396,28 @@
                     <span id="sidebarTeachersBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20 text-current">0</span>
                 </button>
 
-                <button onclick="switchTab('groups')" id="nav-groups" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
+                <button type="button" onclick="switchTab('groups')" id="nav-groups" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
                     <span class="flex items-center gap-3.5">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
                         <span>Carreras y Años</span>
                     </span>
                 </button>
 
-                <button onclick="switchTab('subjects')" id="nav-subjects" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
+                <button type="button" onclick="switchTab('subjects')" id="nav-subjects" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
                     <span class="flex items-center gap-3.5">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         <span>Asignaturas por Año</span>
                     </span>
                 </button>
 
-                <button onclick="switchTab('blocks')" id="nav-blocks" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
+                <button type="button" onclick="switchTab('blocks')" id="nav-blocks" class="jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
                     <span class="flex items-center gap-3.5">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                         <span>Bloques Horarios</span>
                     </span>
                 </button>
 
-                <button onclick="switchTab('users')" id="nav-users" class="admin-only-el jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
+                <button type="button" onclick="switchTab('users')" id="nav-users" class="admin-only-el jobie-nav-item sidebar-item w-full flex items-center justify-between pl-4 pr-5 py-3 transition">
                     <span class="flex items-center gap-3.5">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
                         <span>Usuarios y Logo</span>
@@ -436,12 +437,12 @@
                         </span>
                     </button>
 
-                    <button onclick="openExportModal()" class="w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-cyan-50 hover:bg-white/15 transition">
+                    <button type="button" onclick="openExportModal()" class="w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-cyan-50 hover:bg-white/15 transition">
                         <svg class="w-4 h-4 text-[#b8f2ad] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
                         <span>Excel y Respaldo</span>
                     </button>
 
-                    <button onclick="openPrintModal()" class="w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-cyan-50 hover:bg-white/15 transition">
+                    <button type="button" onclick="openPrintModal()" class="w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-cyan-50 hover:bg-white/15 transition">
                         <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                         <span>Imprimir Horarios</span>
                     </button>
@@ -455,7 +456,7 @@
                     <div>Control Académico • 0 Choques</div>
                 </div>
 
-                <button onclick="confirmLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-xs font-bold text-white bg-white/15 hover:bg-rose-500/85 hover:text-white transition">
+                <button type="button" onclick="confirmLogout()" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-xs font-bold text-white bg-white/15 hover:bg-rose-500/85 hover:text-white transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                     <span>Cerrar Sesión</span>
                 </button>
@@ -469,7 +470,7 @@
             <header class="no-print sticky top-0 z-30 bg-[#F3F8FA]/95 dark:bg-[#0b1120]/95 backdrop-blur-md md:rounded-tl-[2.25rem] px-4 sm:px-7 pt-4 pb-3 flex flex-wrap items-center justify-between gap-3">
                 <!-- Izquierda: Botón Hamburguesa + Título de la Vista -->
                 <div class="flex items-center gap-3 min-w-0">
-                    <button onclick="toggleSidebar()" title="Mostrar / Ocultar menú" class="p-2.5 rounded-xl text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 transition shrink-0">
+                    <button type="button" onclick="toggleSidebar()" title="Mostrar / Ocultar menú" class="p-2.5 rounded-xl text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 transition shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                             <line x1="3" y1="6" x2="21" y2="6"></line>
                             <line x1="3" y1="12" x2="17" y2="12"></line>
@@ -536,7 +537,7 @@
                 <div class="no-print flex items-center justify-between gap-2 mb-4 text-xs text-slate-400">
                     <span class="xl:hidden truncate" id="pageSubTitleMobile">Panel Administrativo de Horarios</span>
                     <div class="ml-auto flex items-center gap-1.5">
-                        <button onclick="switchTab('dashboard')" class="hover:text-[#009DD5] dark:hover:text-sky-400 font-semibold">Inicio</button>
+                        <button type="button" onclick="switchTab('dashboard')" class="hover:text-[#009DD5] dark:hover:text-sky-400 font-semibold">Inicio</button>
                         <span>/</span>
                         <span id="pageBreadcrumb" class="text-slate-700 dark:text-slate-200 font-bold">Dashboard</span>
                     </div>
@@ -567,10 +568,10 @@
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-2.5 mb-4">
-                                    <button onclick="switchTab('schedule')" class="py-2 px-3 rounded-xl bg-[#009DD5] hover:bg-[#007AA6] text-white text-xs font-bold transition">
+                                    <button type="button" onclick="switchTab('schedule')" class="py-2 px-3 rounded-xl bg-[#009DD5] hover:bg-[#007AA6] text-white text-xs font-bold transition">
                                         Abrir Horarios
                                     </button>
-                                    <button onclick="openExportModal()" class="py-2 px-3 rounded-xl bg-[#5AB24B]/12 dark:bg-[#5AB24B]/20 text-[#438E36] dark:text-[#86d978] text-xs font-bold hover:bg-[#5AB24B]/20 transition">
+                                    <button type="button" onclick="openExportModal()" class="py-2 px-3 rounded-xl bg-[#5AB24B]/12 dark:bg-[#5AB24B]/20 text-[#438E36] dark:text-[#86d978] text-xs font-bold hover:bg-[#5AB24B]/20 transition">
                                         Exportar Excel
                                     </button>
                                 </div>
@@ -621,7 +622,7 @@
 
                                 <!-- Grid 3x2 de tarjetas con la paleta institucional UNMRMA -->
                                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                    <button onclick="switchTab('teachers')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#009DD5] to-[#007AA6] shadow-md shadow-[#009DD5]/20 hover:scale-[1.02] transition">
+                                    <button type="button" onclick="switchTab('teachers')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#009DD5] to-[#007AA6] shadow-md shadow-[#009DD5]/20 hover:scale-[1.02] transition">
                                         <div class="flex items-center justify-between text-[11px] font-semibold opacity-95">
                                             <span>Docentes</span>
                                             <span>👨‍🏫</span>
@@ -629,7 +630,7 @@
                                         <div id="boxTeachersCount" class="text-2xl font-extrabold mt-2">0</div>
                                     </button>
 
-                                    <button onclick="switchTab('groups')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#5AB24B] to-[#438E36] shadow-md shadow-[#5AB24B]/20 hover:scale-[1.02] transition">
+                                    <button type="button" onclick="switchTab('groups')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#5AB24B] to-[#438E36] shadow-md shadow-[#5AB24B]/20 hover:scale-[1.02] transition">
                                         <div class="flex items-center justify-between text-[11px] font-semibold opacity-95">
                                             <span>Carreras</span>
                                             <span>🎓</span>
@@ -637,7 +638,7 @@
                                         <div id="boxGroupsCount" class="text-2xl font-extrabold mt-2">0</div>
                                     </button>
 
-                                    <button onclick="switchTab('groups')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#0086B8] to-[#2B9E68] shadow-md shadow-[#009DD5]/15 hover:scale-[1.02] transition">
+                                    <button type="button" onclick="switchTab('groups')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#0086B8] to-[#2B9E68] shadow-md shadow-[#009DD5]/15 hover:scale-[1.02] transition">
                                         <div class="flex items-center justify-between text-[11px] font-semibold opacity-95">
                                             <span>Años/Grupos</span>
                                             <span>🏫</span>
@@ -645,7 +646,7 @@
                                         <div id="boxYearsTotalCount" class="text-2xl font-extrabold mt-2">0</div>
                                     </button>
 
-                                    <button onclick="switchTab('subjects')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#4BA243] to-[#2F7D32] shadow-md shadow-[#5AB24B]/20 hover:scale-[1.02] transition">
+                                    <button type="button" onclick="switchTab('subjects')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#4BA243] to-[#2F7D32] shadow-md shadow-[#5AB24B]/20 hover:scale-[1.02] transition">
                                         <div class="flex items-center justify-between text-[11px] font-semibold opacity-95">
                                             <span>Asignaturas</span>
                                             <span>📚</span>
@@ -653,7 +654,7 @@
                                         <div id="boxSubjectsCount" class="text-2xl font-extrabold mt-2">0</div>
                                     </button>
 
-                                    <button onclick="switchTab('blocks')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#19B2E6] to-[#0082B3] shadow-md shadow-[#009DD5]/20 hover:scale-[1.02] transition">
+                                    <button type="button" onclick="switchTab('blocks')" class="rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#19B2E6] to-[#0082B3] shadow-md shadow-[#009DD5]/20 hover:scale-[1.02] transition">
                                         <div class="flex items-center justify-between text-[11px] font-semibold opacity-95">
                                             <span>Bloques</span>
                                             <span>⏰</span>
@@ -661,7 +662,7 @@
                                         <div id="boxBlocksCount" class="text-2xl font-extrabold mt-2">0</div>
                                     </button>
 
-                                    <button onclick="switchTab('users')" class="admin-only-el rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#006992] to-[#3B873E] shadow-md shadow-slate-500/20 hover:scale-[1.02] transition">
+                                    <button type="button" onclick="switchTab('users')" class="admin-only-el rounded-2xl p-3.5 text-left text-white bg-gradient-to-br from-[#006992] to-[#3B873E] shadow-md shadow-slate-500/20 hover:scale-[1.02] transition">
                                         <div class="flex items-center justify-between text-[11px] font-semibold opacity-95">
                                             <span>Usuarios</span>
                                             <span>🔐</span>
@@ -716,7 +717,7 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
                                         <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Turnos Activos</h3>
-                                        <button onclick="openShiftSchedule('all')" class="text-[11px] font-bold text-[#009DD5] dark:text-sky-400 hover:underline">Ver todo</button>
+                                        <button type="button" onclick="openShiftSchedule('all')" class="text-[11px] font-bold text-[#009DD5] dark:text-sky-400 hover:underline">Ver todo</button>
                                     </div>
                                     <p class="text-[11px] text-slate-400 mb-3">Acceso rápido por jornada</p>
                                     <div id="dashboardShiftsSummary" class="space-y-2.5"></div>
@@ -752,7 +753,7 @@
                                 <p class="text-xs text-slate-400 mb-3">Movimientos y clases recientes</p>
                                 <div id="dashboardRecentList" class="space-y-2.5"></div>
                             </div>
-                            <button onclick="switchTab('schedule')" class="mt-4 w-full py-2.5 rounded-xl bg-[#009DD5]/10 dark:bg-slate-800 hover:bg-[#009DD5]/20 dark:hover:bg-slate-700 text-xs font-bold text-[#007AA6] dark:text-sky-300 transition">
+                            <button type="button" onclick="switchTab('schedule')" class="mt-4 w-full py-2.5 rounded-xl bg-[#009DD5]/10 dark:bg-slate-800 hover:bg-[#009DD5]/20 dark:hover:bg-slate-700 text-xs font-bold text-[#007AA6] dark:text-sky-300 transition">
                                 Ver Horario Completo →
                             </button>
                         </div>
@@ -808,10 +809,10 @@
                         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                             <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
                                 <div class="grid grid-cols-2 sm:inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
-                                    <button onclick="setScheduleViewMode('group')" id="modeBtn-group" class="px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-center transition">
+                                    <button type="button" onclick="setScheduleViewMode('group')" id="modeBtn-group" class="px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-center transition">
                                         Tabla Oficial (Bloques)
                                     </button>
-                                    <button onclick="setScheduleViewMode('teacher')" id="modeBtn-teacher" class="px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-center transition">
+                                    <button type="button" onclick="setScheduleViewMode('teacher')" id="modeBtn-teacher" class="px-3 py-2 sm:px-3.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-center transition">
                                         Por Docente
                                     </button>
                                 </div>
@@ -828,27 +829,27 @@
                             </div>
 
                             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
-                                <button onclick="toggleMoveMode()" id="moveModeBtn" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                                <button type="button" onclick="toggleMoveMode()" id="moveModeBtn" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
                                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="5 9 2 12 5 15"></polyline><polyline points="9 5 12 2 15 5"></polyline><polyline points="15 19 12 22 9 19"></polyline><polyline points="19 9 22 12 19 15"></polyline><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg>
                                     <span>Mover / Reemplazar</span>
                                 </button>
 
-                                <button onclick="autoFillCurrentGroup()" id="autoFillBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#5AB24B] hover:bg-[#438E36] text-white shadow-sm transition">
+                                <button type="button" onclick="autoFillCurrentGroup()" id="autoFillBtn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#5AB24B] hover:bg-[#438E36] text-white shadow-sm transition">
                                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"></path></svg>
                                     <span id="autoFillBtnLabel" class="truncate">Auto-llenar tabla</span>
                                 </button>
 
-                                <button onclick="exportCurrentScheduleExcel()" title="Descargar horario actual en Excel (.xlsx)" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#009DD5] hover:bg-[#007AA6] text-white transition">
+                                <button type="button" onclick="exportCurrentScheduleExcel()" title="Descargar horario actual en Excel (.xlsx)" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#009DD5] hover:bg-[#007AA6] text-white transition">
                                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
                                     Excel
                                 </button>
 
-                                <button onclick="openPrintModal()" title="Imprimir horarios" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition">
+                                <button type="button" onclick="openPrintModal()" title="Imprimir horarios" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition">
                                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                                     Imprimir
                                 </button>
 
-                                <button onclick="confirmClearCurrentSchedule()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+                                <button type="button" onclick="confirmClearCurrentSchedule()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
                                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
                                     Limpiar
                                 </button>
@@ -864,7 +865,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping mt-1 sm:mt-0 shrink-0"></span>
                                 <span id="moveModeInstructions"><strong>Modo Mover / Reemplazar activo:</strong> Selecciona cualquier clase y luego toca cualquier otra celda de la tabla (de la misma fila o de otro grupo) para moverla o reemplazarla sin choques.</span>
                             </div>
-                            <button onclick="toggleMoveMode(false)" class="self-end sm:self-auto px-3 py-1.5 rounded-lg bg-amber-200 dark:bg-amber-800 font-bold text-xs hover:opacity-90 shrink-0 transition">Salir</button>
+                            <button type="button" onclick="toggleMoveMode(false)" class="self-end sm:self-auto px-3 py-1.5 rounded-lg bg-amber-200 dark:bg-amber-800 font-bold text-xs hover:opacity-90 shrink-0 transition">Salir</button>
                         </div>
 
                         <!-- Estadísticas rápidas -->
@@ -1177,10 +1178,10 @@
                             <div class="modern-card p-5 space-y-3">
                                 <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Administración de Datos</h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Carga un catálogo universitario de ejemplo o limpia todas las asignaciones.</p>
-                                <button onclick="confirmLoadDemoData()" class="w-full px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
+                                <button type="button" onclick="confirmLoadDemoData()" class="w-full px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
                                     Cargar datos de ejemplo
                                 </button>
-                                <button onclick="confirmClearAllSchedules()" class="w-full px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition">
+                                <button type="button" onclick="confirmClearAllSchedules()" class="w-full px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition">
                                     Vaciar todos los horarios
                                 </button>
                             </div>
@@ -1390,7 +1391,7 @@
                     <h3 id="assignModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Asignar Clase</h3>
                     <p id="assignModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
                 </div>
-                <button onclick="closeAssignModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <button type="button" onclick="closeAssignModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
@@ -1422,14 +1423,14 @@
             </div>
 
             <div class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2">
-                <button id="modalDeleteBtn" onclick="deleteCurrentModalAssignment()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                <button type="button" id="modalDeleteBtn" onclick="deleteCurrentModalAssignment()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
                     Quitar clase
                 </button>
                 <div class="flex items-center gap-2 ml-auto">
-                    <button onclick="closeAssignModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <button type="button" onclick="closeAssignModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
                         Cancelar
                     </button>
-                    <button onclick="saveModalAssignment()" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#5AB24B] hover:bg-[#438E36] text-white shadow-sm transition">
+                    <button type="button" onclick="saveModalAssignment()" class="px-5 py-2 rounded-xl text-sm font-bold bg-[#5AB24B] hover:bg-[#438E36] text-white shadow-sm transition">
                         Guardar Clase
                     </button>
                 </div>
@@ -1444,12 +1445,12 @@
         <div class="animate-modal modern-card shadow-2xl w-full max-w-md overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Excel, Reportes y Respaldo</h3>
-                <button onclick="closeExportModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <button type="button" onclick="closeExportModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
             <div class="p-5 space-y-3">
-                <button onclick="exportCurrentScheduleExcel()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#5AB24B] hover:bg-[#438E36] text-white text-left shadow-xs transition">
+                <button type="button" onclick="exportCurrentScheduleExcel()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#5AB24B] hover:bg-[#438E36] text-white text-left shadow-xs transition">
                     <div>
                         <div class="text-sm font-bold">Descargar Horario Actual en Excel (.xlsx)</div>
                         <div class="text-xs text-white/90">Planilla oficial con encabezados combinados y bordes.</div>
@@ -1457,7 +1458,7 @@
                     <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
                 </button>
 
-                <button onclick="exportAllSchedulesExcel()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#009DD5] hover:bg-[#007AA6] text-white text-left shadow-xs transition">
+                <button type="button" onclick="exportAllSchedulesExcel()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#009DD5] hover:bg-[#007AA6] text-white text-left shadow-xs transition">
                     <div>
                         <div class="text-sm font-bold">Descargar TODOS los Horarios en Excel (.xlsx)</div>
                         <div class="text-xs text-white/90">Libro multi-hoja con todas las carreras, turnos y docentes.</div>
@@ -1465,7 +1466,7 @@
                     <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
                 </button>
 
-                <button onclick="exportCurrentScheduleCSV()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#5AB24B]/12 dark:bg-[#5AB24B]/20 hover:bg-[#5AB24B]/20 border border-[#5AB24B]/30 text-left transition">
+                <button type="button" onclick="exportCurrentScheduleCSV()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#5AB24B]/12 dark:bg-[#5AB24B]/20 hover:bg-[#5AB24B]/20 border border-[#5AB24B]/30 text-left transition">
                     <div>
                         <div class="text-sm font-bold text-[#337029] dark:text-[#96e388]">Exportar Horario Actual (CSV plano)</div>
                         <div class="text-xs text-[#438E36] dark:text-[#7ad16b]">Formato texto separado por comas.</div>
@@ -1473,7 +1474,7 @@
                     <svg class="w-5 h-5 text-[#5AB24B] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
                 </button>
 
-                <button onclick="exportBackupJSON()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#009DD5]/12 dark:bg-[#009DD5]/20 hover:bg-[#009DD5]/20 border border-[#009DD5]/30 text-left transition">
+                <button type="button" onclick="exportBackupJSON()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#009DD5]/12 dark:bg-[#009DD5]/20 hover:bg-[#009DD5]/20 border border-[#009DD5]/30 text-left transition">
                     <div>
                         <div class="text-sm font-bold text-[#005C7D] dark:text-sky-200">Descargar Respaldo Completo (JSON)</div>
                         <div class="text-xs text-[#007AA6] dark:text-sky-400">Guarda docentes, carreras, materias y horarios.</div>
@@ -1503,12 +1504,12 @@
                     <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Imprimir Horarios (PDF / Papel)</h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selecciona el alcance de impresión.</p>
                 </div>
-                <button onclick="closePrintModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <button type="button" onclick="closePrintModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
             <div class="p-5 space-y-3">
-                <button onclick="printScheduleScope('current')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#009DD5]/10 dark:bg-[#009DD5]/20 hover:bg-[#009DD5]/20 border border-[#009DD5]/30 text-left transition">
+                <button type="button" onclick="printScheduleScope('current')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#009DD5]/10 dark:bg-[#009DD5]/20 hover:bg-[#009DD5]/20 border border-[#009DD5]/30 text-left transition">
                     <div>
                         <div class="text-sm font-bold text-[#005C7D] dark:text-sky-200">Imprimir Horario Actual</div>
                         <div id="printScopeCurrentDesc" class="text-xs text-[#007AA6] dark:text-sky-400">Tabla oficial de la carrera y año seleccionados.</div>
@@ -1516,7 +1517,7 @@
                     <svg class="w-5 h-5 text-[#009DD5] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                 </button>
 
-                <button onclick="printScheduleScope('shift')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#5AB24B]/12 dark:bg-[#5AB24B]/20 hover:bg-[#5AB24B]/20 border border-[#5AB24B]/30 text-left transition">
+                <button type="button" onclick="printScheduleScope('shift')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#5AB24B]/12 dark:bg-[#5AB24B]/20 hover:bg-[#5AB24B]/20 border border-[#5AB24B]/30 text-left transition">
                     <div>
                         <div class="text-sm font-bold text-[#337029] dark:text-[#96e388]">Todas las Carreras — Turno Actual</div>
                         <div id="printScopeShiftDesc" class="text-xs text-[#438E36] dark:text-[#7ad16b]">Una hoja por cada carrera en el turno seleccionado.</div>
@@ -1524,7 +1525,7 @@
                     <svg class="w-5 h-5 text-[#5AB24B] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="12" height="14" rx="1.5"></rect><path d="M8 20h10a2 2 0 0 0 2-2V8"></path></svg>
                 </button>
 
-                <button onclick="printScheduleScope('all_shifts')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#009DD5] hover:bg-[#007AA6] text-white text-left shadow-xs transition">
+                <button type="button" onclick="printScheduleScope('all_shifts')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#009DD5] hover:bg-[#007AA6] text-white text-left shadow-xs transition">
                     <div>
                         <div class="text-sm font-bold">Imprimir TODOS los Horarios (Carreras y Turnos)</div>
                         <div class="text-xs text-white/90">Todas las carreras en Sabatino, Dominical y Regular.</div>
@@ -1532,7 +1533,7 @@
                     <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                 </button>
 
-                <button onclick="printScheduleScope('all_teachers')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 text-left transition">
+                <button type="button" onclick="printScheduleScope('all_teachers')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 text-left transition">
                     <div>
                         <div class="text-sm font-bold text-slate-800 dark:text-white">Imprimir Todos los Horarios por Docente</div>
                         <div class="text-xs text-slate-500 dark:text-slate-400">Horario individual semanal de cada profesor.</div>
@@ -1941,7 +1942,7 @@
             const cleanKey = (SUPABASE_ANON_KEY || '').trim();
 
             if (!cleanUrl || cleanUrl.includes('TU-PROYECTO') || !cleanKey || cleanKey.includes('TU-CLAVE')) {
-                setCloudBadge('synced', 'Configura Supabase URL');
+                setCloudBadge('synced', 'Modo Local Activo');
                 return;
             }
 
@@ -2013,8 +2014,7 @@
             } catch (err) {
                 console.error('Error inicializando Supabase:', err);
                 const msg = err?.message || 'Sin conexión Supabase';
-                setCloudBadge('error', 'Error de conexión', msg);
-                showToast(`Supabase: ${msg}`, 'error');
+                setCloudBadge('error', 'Modo Local (Sin nube)', msg);
             }
         }
 
@@ -2035,6 +2035,15 @@
     <!-- LÓGICA DE LA APLICACIÓN (JAVASCRIPT)                                -->
     <!-- =================================================================== -->
     <script>
+        /* =====================================================================
+           0. GENERADOR DE IDENTIFICADORES ÚNICOS (CORRECCIÓN CRÍTICA)
+           ===================================================================== */
+        function generateId(prefix = 'id') {
+            const rnd = Math.random().toString(36).substring(2, 8);
+            const ts = Date.now().toString(36);
+            return `${prefix}_${ts}_${rnd}`;
+        }
+
         /* =====================================================================
            1. CONSTANTES, PALETA UNMRMA, TEMA OSCURO/CLARO, USUARIOS Y ESTADO
            ===================================================================== */
@@ -2120,7 +2129,8 @@
             isDarkMode = !isDarkMode;
             try { localStorage.setItem(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light'); } catch (e) {}
             applyTheme();
-            if (!document.getElementById('appShell').classList.contains('hidden')) {
+            const appShell = document.getElementById('appShell');
+            if (appShell && !appShell.classList.contains('hidden')) {
                 renderDashboard();
             }
         }
@@ -2131,11 +2141,11 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        const filtered = parsed.filter(u => u.username.toLowerCase() !== 'trabajador');
+                        const filtered = parsed.filter(u => u.username && u.username.toLowerCase() !== 'trabajador');
                         if (!filtered.some(u => u.username.toLowerCase() === 'deygri')) {
                             filtered.push({ ...DEFAULT_USERS[1] });
                         }
-                        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(filtered));
+                        try { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(filtered)); } catch (e) {}
                         return filtered;
                     }
                 }
@@ -2394,7 +2404,7 @@
 
         function togglePasswordVisibility(inputId) {
             const input = document.getElementById(inputId);
-            input.type = input.type === 'password' ? 'text' : 'password';
+            if (input) input.type = input.type === 'password' ? 'text' : 'password';
         }
 
         function handleLogin(event) {
@@ -3015,77 +3025,6 @@
             });
         }
 
-        function handleTopQuickSearch(rawQuery) {
-            const box = document.getElementById('topQuickSearchResults');
-            if (!box) return;
-            const q = (rawQuery || '').trim().toLowerCase();
-            if (!q) {
-                box.classList.add('hidden');
-                box.innerHTML = '';
-                return;
-            }
-
-            const results = [];
-            state.careers.forEach(c => {
-                if (c.name.toLowerCase().includes(q) || (c.short || '').toLowerCase().includes(q)) {
-                    results.push({
-                        badge: 'Carrera',
-                        badgeCls: 'bg-[#009DD5]/15 text-[#005C7D]',
-                        title: c.name,
-                        sub: `${c.regimenType || 'Cuatrimestral'} • ${getShiftBadgeInfo(c.shift).label}`,
-                        action: `ui.scheduleViewMode='group'; handleCareerSelectChange('${c.id}'); switchTab('schedule');`
-                    });
-                }
-            });
-            state.teachers.forEach(t => {
-                if (t.name.toLowerCase().includes(q) || (t.specialty || '').toLowerCase().includes(q)) {
-                    results.push({
-                        badge: 'Docente',
-                        badgeCls: 'bg-[#009DD5]/15 text-[#007AA6]',
-                        title: t.name,
-                        sub: `${t.specialty || 'Docente'} • ${getTeacherWeeklyHours(t.id)}/${t.maxHours || 24} hrs`,
-                        action: `viewTeacherSchedule('${t.id}');`
-                    });
-                }
-            });
-            state.subjects.forEach(s => {
-                if (s.name.toLowerCase().includes(q) || (s.short || '').toLowerCase().includes(q)) {
-                    const c = getCareerById(s.careerId);
-                    results.push({
-                        badge: 'Materia',
-                        badgeCls: 'bg-[#5AB24B]/15 text-[#337029]',
-                        title: s.name,
-                        sub: `${c?.short || ''} • ${s.year || ''}`,
-                        action: `openSubjectsForCareer('${s.careerId}');`
-                    });
-                }
-            });
-
-            if (results.length === 0) {
-                box.innerHTML = `<div class="p-3.5 text-xs text-slate-400 text-center">Sin resultados para "${escapeHtml(rawQuery)}"</div>`;
-            } else {
-                box.innerHTML = results.slice(0, 8).map(r => `
-                    <button type="button" onclick="${r.action} document.getElementById('topQuickSearchResults').classList.add('hidden'); document.getElementById('topQuickSearchInput').value='';"
-                        class="w-full px-3.5 py-2.5 text-left hover:bg-slate-50 dark:hover:bg-slate-800 border-b last:border-b-0 border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 transition">
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-slate-800 dark:text-white truncate">${escapeHtml(r.title)}</div>
-                            <div class="text-[11px] text-slate-400 truncate">${escapeHtml(r.sub)}</div>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.badgeCls} shrink-0">${r.badge}</span>
-                    </button>
-                `).join('');
-            }
-            box.classList.remove('hidden');
-        }
-
-        document.addEventListener('click', (e) => {
-            const inp = document.getElementById('topQuickSearchInput');
-            const box = document.getElementById('topQuickSearchResults');
-            if (inp && box && !inp.contains(e.target) && !box.contains(e.target)) {
-                box.classList.add('hidden');
-            }
-        });
-
         function renderDashboard() {
             const activeDayIndices = getActiveDayIndices();
             const daysCount = activeDayIndices.length;
@@ -3135,21 +3074,21 @@
             const shiftsSummaryEl = document.getElementById('dashboardShiftsSummary');
             if (shiftsSummaryEl) {
                 shiftsSummaryEl.innerHTML = `
-                    <button onclick="openShiftSchedule('sabatino')" class="w-full p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 hover:scale-[1.01] transition flex items-center justify-between text-left">
+                    <button type="button" onclick="openShiftSchedule('sabatino')" class="w-full p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 hover:scale-[1.01] transition flex items-center justify-between text-left">
                         <div>
                             <div class="text-xs font-extrabold text-slate-800 dark:text-white">Turno Sabatino</div>
                             <div class="text-[11px] text-slate-500 dark:text-slate-400">${state.includeSaturday ? `${satCount} clases` : 'Desactivado'}</div>
                         </div>
                         <span class="px-2 py-1 rounded-lg bg-amber-500 text-white text-[10px] font-bold">Abrir</span>
                     </button>
-                    <button onclick="openShiftSchedule('dominical')" class="w-full p-2.5 rounded-xl bg-[#5AB24B]/12 dark:bg-[#5AB24B]/20 border border-[#5AB24B]/30 hover:scale-[1.01] transition flex items-center justify-between text-left">
+                    <button type="button" onclick="openShiftSchedule('dominical')" class="w-full p-2.5 rounded-xl bg-[#5AB24B]/12 dark:bg-[#5AB24B]/20 border border-[#5AB24B]/30 hover:scale-[1.01] transition flex items-center justify-between text-left">
                         <div>
                             <div class="text-xs font-extrabold text-slate-800 dark:text-white">Turno Dominical</div>
                             <div class="text-[11px] text-slate-500 dark:text-slate-400">${state.includeSunday ? `${sunCount} clases` : 'Desactivado'}</div>
                         </div>
                         <span class="px-2 py-1 rounded-lg bg-[#5AB24B] text-white text-[10px] font-bold">Abrir</span>
                     </button>
-                    <button onclick="openShiftSchedule('regular')" class="w-full p-2.5 rounded-xl bg-[#009DD5]/10 dark:bg-[#009DD5]/20 border border-[#009DD5]/30 hover:scale-[1.01] transition flex items-center justify-between text-left">
+                    <button type="button" onclick="openShiftSchedule('regular')" class="w-full p-2.5 rounded-xl bg-[#009DD5]/10 dark:bg-[#009DD5]/20 border border-[#009DD5]/30 hover:scale-[1.01] transition flex items-center justify-between text-left">
                         <div>
                             <div class="text-xs font-extrabold text-slate-800 dark:text-white">Turno Regular</div>
                             <div class="text-[11px] text-slate-500 dark:text-slate-400">${regularCount} clases (Lun–Vie)</div>
@@ -3207,7 +3146,7 @@
                     return `
                         <div class="space-y-1">
                             <div class="flex items-center justify-between text-xs">
-                                <button onclick="viewGroupSchedule('${g.id}')" class="font-bold text-slate-700 dark:text-slate-200 hover:text-[#009DD5] dark:hover:text-sky-400 text-left">
+                                <button type="button" onclick="viewGroupSchedule('${g.id}')" class="font-bold text-slate-700 dark:text-slate-200 hover:text-[#009DD5] dark:hover:text-sky-400 text-left">
                                     ${escapeHtml(label)} ${g.room ? `<span class="font-normal text-slate-400">(${escapeHtml(g.room)})</span>` : ''}
                                 </button>
                                 <span class="font-bold text-slate-600 dark:text-slate-300 shrink-0">${gCount} / ${perGroupTotal} (${gPct}%)</span>
@@ -3238,14 +3177,14 @@
                     alertItems.push(`
                         <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
                             <span>⚠️ <strong>${escapeHtml(t.name)}</strong> alcanzó su límite semanal (${hrs}/${maxH} hrs).</span>
-                            <button onclick="viewTeacherSchedule('${t.id}')" class="font-bold underline shrink-0">Revisar</button>
+                            <button type="button" onclick="viewTeacherSchedule('${t.id}')" class="font-bold underline shrink-0">Revisar</button>
                         </div>
                     `);
                 } else if (hrs === 0) {
                     alertItems.push(`
                         <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#009DD5]/10 dark:bg-[#009DD5]/20 border border-[#009DD5]/30 text-xs text-[#005C7D] dark:text-sky-200">
                             <span>ℹ️ <strong>${escapeHtml(t.name)}</strong> aún no tiene clases asignadas.</span>
-                            <button onclick="viewTeacherSchedule('${t.id}')" class="font-bold underline shrink-0">Asignar</button>
+                            <button type="button" onclick="viewTeacherSchedule('${t.id}')" class="font-bold underline shrink-0">Asignar</button>
                         </div>
                     `);
                 }
@@ -3422,7 +3361,7 @@
             document.getElementById('shiftTabsContainer').innerHTML = shiftDefs.map(s => {
                 const isActive = ui.activeShift === s.id;
                 return `
-                    <button onclick="setActiveShift('${s.id}')"
+                    <button type="button" onclick="setActiveShift('${s.id}')"
                         class="px-3 py-1.5 rounded-xl text-xs font-bold border transition inline-flex items-center gap-1.5 ${isActive
                             ? s.activeCls + ' shadow-xs'
                             : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-[#009DD5]'} ${!s.enabled ? 'opacity-60' : ''}">
@@ -3440,7 +3379,7 @@
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Día del Turno Regular:</span>
                         ${[0, 1, 2, 3, 4].map(dIdx => `
-                            <button onclick="setActiveRegularDay(${dIdx})"
+                            <button type="button" onclick="setActiveRegularDay(${dIdx})"
                                 class="px-3 py-1 rounded-lg text-xs font-bold border transition ${ui.activeRegularDay === dIdx
                                     ? 'bg-[#009DD5] text-white border-[#009DD5]'
                                     : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-[#009DD5]'}">
@@ -3817,7 +3756,7 @@
             if (!match) {
                 return `
                     <td class="p-1.5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-700 h-24 min-w-[130px]">
-                        <button onclick="openTeacherAssignModal('${teacherId}', ${dayIndex}, '${slot.id}', null)"
+                        <button type="button" onclick="openTeacherAssignModal('${teacherId}', ${dayIndex}, '${slot.id}', null)"
                             class="no-print w-full h-full min-h-[82px] rounded-xl border border-dashed border-slate-200 dark:border-slate-700 hover:border-[#5AB24B] hover:bg-[#5AB24B]/10 flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-[#5AB24B] transition group">
                             <span class="text-[11px] font-semibold text-[#438E36]/80 dark:text-[#7ad16b]/80 group-hover:hidden">Libre</span>
                             <span class="hidden group-hover:inline-flex text-[11px] font-bold">+ Asignar grupo</span>
@@ -3835,7 +3774,7 @@
                     <div onclick="openTeacherAssignModal('${teacherId}', ${dayIndex}, '${slot.id}', '${match.groupId}')"
                          class="relative w-full h-full min-h-[82px] rounded-xl border ${pal.card} p-2.5 pl-3.5 cursor-pointer hover:shadow-md transition group overflow-hidden">
                         <div class="absolute left-0 top-0 bottom-0 w-1.5 ${pal.bar}"></div>
-                        <button onclick="quickRemoveAssignment(event, '${match.groupId}', ${dayIndex}, '${slot.id}')" title="Quitar clase"
+                        <button type="button" onclick="quickRemoveAssignment(event, '${match.groupId}', ${dayIndex}, '${slot.id}')" title="Quitar clase"
                                 class="no-print absolute top-1.5 right-1.5 p-1 rounded-lg bg-white/90 dark:bg-slate-800/90 text-slate-400 hover:text-rose-600 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                         </button>
@@ -4386,10 +4325,10 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
-                                <button onclick="editTeacher('${t.id}')" title="Editar" class="p-1.5 rounded-lg text-slate-400 hover:text-[#009DD5] hover:bg-[#009DD5]/10 dark:hover:bg-slate-700 transition">
+                                <button type="button" onclick="editTeacher('${t.id}')" title="Editar" class="p-1.5 rounded-lg text-slate-400 hover:text-[#009DD5] hover:bg-[#009DD5]/10 dark:hover:bg-slate-700 transition">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                 </button>
-                                <button onclick="confirmDeleteTeacher('${t.id}')" title="Eliminar" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                                <button type="button" onclick="confirmDeleteTeacher('${t.id}')" title="Eliminar" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
                                 </button>
                             </div>
@@ -4403,7 +4342,7 @@
                                 <div class="h-full ${hrs > maxH ? 'bg-amber-500' : 'bg-[#5AB24B]'} rounded-full" style="width: ${pct}%"></div>
                             </div>
                         </div>
-                        <button onclick="viewTeacherSchedule('${t.id}')" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[#009DD5] text-[#007AA6] dark:text-sky-300 transition">
+                        <button type="button" onclick="viewTeacherSchedule('${t.id}')" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-[#009DD5] text-[#007AA6] dark:text-sky-300 transition">
                             Ver horario individual →
                         </button>
                     </div>
@@ -4517,10 +4456,10 @@
                                     <option value="regular" ${careerShift === 'regular' ? 'selected' : ''}>Turno: Regular</option>
                                     <option value="todos" ${careerShift === 'todos' ? 'selected' : ''}>Turno: Todos</option>
                                 </select>
-                                <button onclick="openSubjectsForCareer('${career.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#009DD5]/12 hover:bg-[#009DD5]/20 text-[#007AA6] dark:text-sky-300 transition">
+                                <button type="button" onclick="openSubjectsForCareer('${career.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#009DD5]/12 hover:bg-[#009DD5]/20 text-[#007AA6] dark:text-sky-300 transition">
                                     Ver Plan de Estudio
                                 </button>
-                                <button onclick="confirmDeleteCareer('${career.id}')" title="Eliminar carrera" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                <button type="button" onclick="confirmDeleteCareer('${career.id}')" title="Eliminar carrera" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
                                 </button>
                             </div>
@@ -4561,13 +4500,13 @@
                                                     <option value="regular" ${grpShift === 'regular' ? 'selected' : ''}>Regular</option>
                                                     <option value="todos" ${grpShift === 'todos' ? 'selected' : ''}>Todos</option>
                                                 </select>
-                                                <button onclick="openObservationModal('${g.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition">
+                                                <button type="button" onclick="openObservationModal('${g.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition">
                                                     Régimen / Nota
                                                 </button>
-                                                <button onclick="viewGroupSchedule('${g.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#009DD5] hover:bg-[#007AA6] text-white transition">
+                                                <button type="button" onclick="viewGroupSchedule('${g.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#009DD5] hover:bg-[#007AA6] text-white transition">
                                                     Abrir tabla
                                                 </button>
-                                                <button onclick="confirmDeleteGroup('${g.id}')" title="Eliminar año" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                                <button type="button" onclick="confirmDeleteGroup('${g.id}')" title="Eliminar año" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
                                                 </button>
                                             </div>
@@ -4755,7 +4694,7 @@
                                     <span class="px-2.5 py-0.5 rounded-lg bg-[#009DD5] text-white text-[11px] font-bold">${yr}</span>
                                     <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${list.length} asignatura(s)</span>
                                 </div>
-                                ${matchingGroup ? `<button onclick="viewGroupSchedule('${matchingGroup.id}')" class="text-[11px] font-bold text-[#5AB24B] hover:underline">Ver horario →</button>` : ''}
+                                ${matchingGroup ? `<button type="button" onclick="viewGroupSchedule('${matchingGroup.id}')" class="text-[11px] font-bold text-[#5AB24B] hover:underline">Ver horario →</button>` : ''}
                             </div>
                             <div class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
                                 ${list.length === 0
@@ -4776,10 +4715,10 @@
                                                     </div>
                                                 </div>
                                                 <div class="flex items-center gap-1 shrink-0">
-                                                    <button onclick="editSubject('${s.id}')" title="Editar asignatura" class="p-1.5 rounded-lg text-slate-400 hover:text-[#009DD5] hover:bg-[#009DD5]/10 transition">
+                                                    <button type="button" onclick="editSubject('${s.id}')" title="Editar asignatura" class="p-1.5 rounded-lg text-slate-400 hover:text-[#009DD5] hover:bg-[#009DD5]/10 transition">
                                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                                     </button>
-                                                    <button onclick="confirmDeleteSubject('${s.id}')" title="Eliminar" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                                    <button type="button" onclick="confirmDeleteSubject('${s.id}')" title="Eliminar" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
                                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                                                     </button>
                                                 </div>
@@ -4891,9 +4830,9 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="moveTimeBlock(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition">▲</button>
-                        <button onclick="moveTimeBlock(${idx}, 1)" ${idx === state.timeSlots.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition">▼</button>
-                        <button onclick="confirmDeleteTimeBlock('${slot.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">✕</button>
+                        <button type="button" onclick="moveTimeBlock(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition">▲</button>
+                        <button type="button" onclick="moveTimeBlock(${idx}, 1)" ${idx === state.timeSlots.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition">▼</button>
+                        <button type="button" onclick="confirmDeleteTimeBlock('${slot.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">✕</button>
                     </div>
                 </div>
             `).join('');
@@ -5006,14 +4945,14 @@
                         </td>
                         <td class="py-3 px-3 text-right">
                             <div class="inline-flex items-center gap-1.5">
-                                <button onclick="editSystemUser('${escapeHtml(u.username)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-[#009DD5]/15 hover:text-[#007AA6] text-slate-700 dark:text-slate-200 transition">
+                                <button type="button" onclick="editSystemUser('${escapeHtml(u.username)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-[#009DD5]/15 hover:text-[#007AA6] text-slate-700 dark:text-slate-200 transition">
                                     Editar
                                 </button>
                                 ${!isSelf ? `
-                                    <button onclick="toggleSystemUserStatus('${escapeHtml(u.username)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${isActive ? 'bg-amber-50 hover:bg-amber-100 text-amber-800' : 'bg-[#5AB24B]/15 hover:bg-[#5AB24B]/25 text-[#337029]'} transition">
+                                    <button type="button" onclick="toggleSystemUserStatus('${escapeHtml(u.username)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${isActive ? 'bg-amber-50 hover:bg-amber-100 text-amber-800' : 'bg-[#5AB24B]/15 hover:bg-[#5AB24B]/25 text-[#337029]'} transition">
                                         ${isActive ? 'Suspender' : 'Activar'}
                                     </button>
-                                    <button onclick="confirmDeleteSystemUser('${escapeHtml(u.username)}')" title="Eliminar usuario" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                    <button type="button" onclick="confirmDeleteSystemUser('${escapeHtml(u.username)}')" title="Eliminar usuario" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>
                                     </button>
                                 ` : ''}
@@ -5516,7 +5455,6 @@
                 right: { style: 'thin', color: { rgb: '1E293B' } }
             };
 
-            /* Encabezado Excel con Pantone 299C (#009DD5) */
             const titleStyle = {
                 font: { name: 'Calibri', sz: 12, bold: true, color: { rgb: 'FFFFFF' } },
                 fill: { fgColor: { rgb: '009DD5' } },
@@ -5623,7 +5561,6 @@
                 left: { style: 'thin', color: { rgb: '1E293B' } },
                 right: { style: 'thin', color: { rgb: '1E293B' } }
             };
-            /* Encabezado Excel Docentes con Pantone 7738C (#5AB24B) */
             const titleStyle = {
                 font: { name: 'Calibri', sz: 12, bold: true, color: { rgb: 'FFFFFF' } },
                 fill: { fgColor: { rgb: '5AB24B' } },
@@ -5957,12 +5894,14 @@
 
         function showModal(id) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.classList.remove('hidden');
             el.classList.add('flex');
         }
 
         function hideModal(id) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.classList.add('hidden');
             el.classList.remove('flex');
         }
@@ -5986,6 +5925,7 @@
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
+            if (!container) return;
             const styles = {
                 success: 'bg-[#5AB24B] text-white border-[#438E36]',
                 error:   'bg-rose-600 text-white border-rose-700',
@@ -6018,6 +5958,7 @@
             }
         });
 
+        /* Inicialización segura al cargar el DOM */
         initTheme();
         applyBranding();
         if (typeof initSupabaseSync === 'function') {
