@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>UNMRMA CUR Chontales — Panel Administrativo de Horarios Sin Choques</title>
-    <!-- 1. Sincronización temprana del tema ANTES de Tailwind -->
+    <!-- Sincronización temprana del tema ANTES de cargar Tailwind para evitar mezcla de colores en móvil -->
     <script>
         (function () {
             try {
@@ -20,38 +20,36 @@
                 }
             } catch (e) {}
         })();
-
-        /* 2. Configuración de Tailwind ANTES de cargar el CDN para garantizar darkMode: 'class' en iOS Safari */
-        window.tailwind = {
-            config: {
-                darkMode: 'class',
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        },
-                        colors: {
-                            /* Paleta Oficial UNMRMA (Pantone 299C y Pantone 7738C) */
-                            unmrmaCyan: '#009DD5',
-                            unmrmaCyanDark: '#007AA6',
-                            unmrmaGreen: '#5AB24B',
-                            unmrmaGreenDark: '#438E36',
-                            royalBlue: '#009DD5',
-                            royalBlueDark: '#007AA6',
-                            jobiePurple: '#009DD5',
-                            brandBlue: '#009DD5',
-                            brandGreen: '#5AB24B',
-                            canvasLight: '#EAF5FA',
-                            canvasDark: '#07131D',
-                            cardDark: '#0F2232',
-                        }
+    </script>
+    <!-- Tailwind CSS CDN (DEBE cargarse ANTES de tailwind.config) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        /* Paleta Oficial UNMRMA (Pantone 299C y Pantone 7738C) */
+                        unmrmaCyan: '#009DD5',
+                        unmrmaCyanDark: '#007AA6',
+                        unmrmaGreen: '#5AB24B',
+                        unmrmaGreenDark: '#438E36',
+                        royalBlue: '#009DD5',
+                        royalBlueDark: '#007AA6',
+                        jobiePurple: '#009DD5',
+                        brandBlue: '#009DD5',
+                        brandGreen: '#5AB24B',
+                        canvasLight: '#EAF5FA',
+                        canvasDark: '#07131D',
+                        cardDark: '#0F2232',
                     }
                 }
             }
         };
     </script>
-    <!-- 3. Tailwind CSS CDN (lee window.tailwind.config al instante) -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- SheetJS con soporte de estilos para exportar Excel (.xlsx) real -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <!-- SDK Oficial de Supabase -->
