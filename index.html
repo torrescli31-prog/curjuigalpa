@@ -4,36 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>UNMRMA CUR Chontales — Panel Administrativo de Horarios Sin Choques</title>
+    <!-- Sincronización temprana del tema ANTES de cargar Tailwind para evitar mezcla de colores en móvil -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('horarix_theme_v1');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var useDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+                if (useDark) {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.style.colorScheme = 'dark';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.style.colorScheme = 'light';
+                }
+            } catch (e) {}
+        })();
+    </script>
     <!-- Tailwind CSS CDN (DEBE cargarse ANTES de tailwind.config) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        if (window.tailwind) {
-            tailwind.config = {
-                darkMode: 'class',
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        },
-                        colors: {
-                            /* Paleta Oficial UNMRMA (Pantone 299C y Pantone 7738C) */
-                            unmrmaCyan: '#009DD5',
-                            unmrmaCyanDark: '#007AA6',
-                            unmrmaGreen: '#5AB24B',
-                            unmrmaGreenDark: '#438E36',
-                            royalBlue: '#009DD5',
-                            royalBlueDark: '#007AA6',
-                            jobiePurple: '#009DD5',
-                            brandBlue: '#009DD5',
-                            brandGreen: '#5AB24B',
-                            canvasLight: '#EAF5FA',
-                            canvasDark: '#07131D',
-                            cardDark: '#0F2232',
-                        }
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        /* Paleta Oficial UNMRMA (Pantone 299C y Pantone 7738C) */
+                        unmrmaCyan: '#009DD5',
+                        unmrmaCyanDark: '#007AA6',
+                        unmrmaGreen: '#5AB24B',
+                        unmrmaGreenDark: '#438E36',
+                        royalBlue: '#009DD5',
+                        royalBlueDark: '#007AA6',
+                        jobiePurple: '#009DD5',
+                        brandBlue: '#009DD5',
+                        brandGreen: '#5AB24B',
+                        canvasLight: '#EAF5FA',
+                        canvasDark: '#07131D',
+                        cardDark: '#0F2232',
                     }
                 }
-            };
-        }
+            }
+        };
     </script>
     <!-- SheetJS con soporte de estilos para exportar Excel (.xlsx) real -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
@@ -389,8 +404,8 @@
                         <path d="M9 16l2 2 4-4"></path>
                     </svg>
                 </div>
-                <h1 id="loginBrandTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">UNMRMA CUR Chontales</h1>
-                <p id="loginBrandSubtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Sistema Administrativo de Horarios Sin Choques</p>
+                <h1 id="loginBrandTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight drop-shadow-2xs">UNMRMA CUR Chontales</h1>
+                <p id="loginBrandSubtitle" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-1">Sistema Administrativo de Horarios Sin Choques</p>
             </div>
 
             <!-- Tarjeta de Login Glassmorphism -->
@@ -2604,8 +2619,13 @@
 
         function applyTheme() {
             const root = document.documentElement;
-            if (isDarkMode) root.classList.add('dark');
-            else root.classList.remove('dark');
+            if (isDarkMode) {
+                root.classList.add('dark');
+                root.style.colorScheme = 'dark';
+            } else {
+                root.classList.remove('dark');
+                root.style.colorScheme = 'light';
+            }
 
             const labelText = isDarkMode ? 'Modo Claro' : 'Modo Oscuro';
             const iconText = isDarkMode ? '☀️' : '🌙';
